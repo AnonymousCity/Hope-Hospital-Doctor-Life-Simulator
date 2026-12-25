@@ -46,7 +46,8 @@ class WorldRenderer : Disposable {
 
     private fun modelFor(colorArgb: Int): Model {
         modelCache[colorArgb]?.let { return it }
-        tmpColor.set(colorArgb)
+        // warna dunia ditulis ARGB (0xAARRGGBB); Color.set(Int) membaca RGBA8888
+        tmpColor.set((colorArgb shl 8) or (colorArgb ushr 24))
         val builder = ModelBuilder()
         val model = builder.createBox(
             1f, 1f, 1f,

@@ -866,13 +866,14 @@ class HopeHospitalGame : ApplicationAdapter() {
         // avatar pratinjau di layar buat karakter
         if (screen == Screen.CREATE || screen == Screen.PROLOG) {
             val av = Avatars.OPTIONS[avatarSel]
-            renderer.humanoid(0f, 0f, -13.6f, 0f, 0f, false, av.coatColor, av.skinColor, av.hairColor, av.female)
+            renderer.humanoid(-3.4f, 0f, -13.6f, 0f, 0f, false, av.coatColor, av.skinColor, av.hairColor, av.female)
         }
         renderer.end()
     }
 
     // ============================================================ HUD layar
     private fun drawCreate(w: Float, h: Float) {
+        hud.rect(w / 2f - 300f, h - 92f, 600f, 84f, Color(0.02f, 0.32f, 0.36f, 0.82f))
         hud.textCentered("HOPE HOSPITAL", w / 2f, h - 42f, Color.WHITE, 3.2f)
         hud.textCentered("Doctor Life Simulator - RS Harapan", w / 2f, h - 76f, Color(0.85f, 0.95f, 0.96f, 1f), 1.5f)
         val pw = minOf(560f, w * 0.52f)
@@ -882,12 +883,12 @@ class HopeHospitalGame : ApplicationAdapter() {
         hud.panel(px0, py0, pw, ph, "Buat Karakter Dokter")
         var y = py0 + ph - 92f
         hud.text("Nama Dokter:", px0 + 24f, y, scale = 1.35f)
-        y -= 58f
+        y -= 74f
         hud.button("input_nama", px0 + 24f, y, pw - 48f, 52f,
             if (nameInput.isBlank()) "Ketuk untuk isi nama..." else "dr. $nameInput")
-        y -= 44f
+        y -= 34f
         hud.text("Pilih Avatar:", px0 + 24f, y, scale = 1.35f)
-        y -= 56f
+        y -= 72f
         val bw = (pw - 60f) / 2f
         Avatars.OPTIONS.forEachIndexed { i, av ->
             val bx = px0 + 24f + (i % 2) * (bw + 12f)
@@ -971,7 +972,8 @@ class HopeHospitalGame : ApplicationAdapter() {
             state.stamina < 30f -> "Objektif: istirahat - kantin RS / pulang tidur di rumah"
             else -> "Objektif: ke Administrasi (Lantai 1) untuk pilih shift, atau jelajahi kota"
         }
-        hud.text(objective, 20f, h - 196f, Color.WHITE, 1.2f)
+        hud.rect(12f, h - 222f, 640f, 34f, Color(0f, 0f, 0f, 0.42f))
+        hud.text(objective, 20f, h - 198f, Color.WHITE, 1.2f)
 
         if (overlay == Overlay.NONE) {
             drawLabels(w, h)
