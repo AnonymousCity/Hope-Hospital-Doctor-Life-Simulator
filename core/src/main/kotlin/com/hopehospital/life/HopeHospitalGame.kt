@@ -873,9 +873,9 @@ class HopeHospitalGame : ApplicationAdapter() {
 
     // ============================================================ HUD layar
     private fun drawCreate(w: Float, h: Float) {
-        hud.rect(w / 2f - 300f, h - 92f, 600f, 84f, Color(0.02f, 0.32f, 0.36f, 0.82f))
+        hud.rect(w / 2f - 300f, h - 106f, 600f, 98f, Color(0.02f, 0.32f, 0.36f, 0.82f))
         hud.textCentered("HOPE HOSPITAL", w / 2f, h - 42f, Color.WHITE, 3.2f)
-        hud.textCentered("Doctor Life Simulator - RS Harapan", w / 2f, h - 76f, Color(0.85f, 0.95f, 0.96f, 1f), 1.5f)
+        hud.textCentered("Doctor Life Simulator - RS Harapan", w / 2f, h - 90f, Color(0.85f, 0.95f, 0.96f, 1f), 1.5f)
         val pw = minOf(560f, w * 0.52f)
         val ph = minOf(500f, h - 130f)
         val px0 = w - pw - 36f
